@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOELL // Personal AI Companion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="status-dot" id="statusDot"></span>
+        <div>
+          <h1>NOELL</h1>
+          <p class="subtitle">COMPANION CORE · V1.0</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="voiceToggleBtn" class="chip active" title="Toggle spoken replies">Voice: ON</button>
+        <button id="panelToggleBtn" class="chip" title="Expand or collapse chat">Chat Panel</button>
+        <button id="settingsToggleBtn" class="chip" title="Set free Gemini API key">API Key</button>
+      </div>
+    </header>
+
+    <!-- Optional Free API Key Drawer -->
+    <section id="settingsDrawer" class="settings-drawer hidden">
+      <label for="apiKeyInput">Free Gemini API Key (stored locally in your browser only):</label>
+      <div class="settings-row">
+        <input type="password" id="apiKeyInput" placeholder="Paste free AI Studio key (optional for local mode)" />
+        <button id="saveKeyBtn" class="btn-primary">Save</button>
+        <button id="clearKeyBtn" class="btn-ghost">Clear</button>
+      </div>
+      <p class="hint">No key needed for built-in commands, time, timers, or playful banter. Add a free Gemini key for full AI replies.</p>
+    </section>
+
+    <!-- Main Character-First Stage -->
+    <main class="stage">
+      <div class="character-stage">
+        <div class="aura-ring"></div>
+        <div class="avatar-core" id="avatarCore">
+          <div class="eyes">
+            <span class="eye"></span>
+            <span class="eye"></span>
+          </div>
+          <div class="mood-tag" id="moodTag">TSUNDERE · READY</div>
+        </div>
+        <p class="spoken-caption" id="spokenCaption">
+          "Hmph. Took you long enough, Paresh. I'm online—try not to waste my time."
+        </p>
+      </div>
+
+      <!-- Expandable Conversation Panel -->
+      <aside class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+          <span>Conversation Log</span>
+          <button id="clearChatBtn" class="btn-ghost small">Clear</button>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="quick-prompts">
+          <button class="pill" data-text="NOELL, I'm bored.">I'm bored</button>
+          <button class="pill" data-text="What time is it?">Time</button>
+          <button class="pill" data-text="Start a 25 minute focus timer">25m Timer</button>
+          <button class="pill" data-text="Give me a quick study plan for tomorrow">Study Plan</button>
+        </div>
+
+        <form class="input-bar" id="chatForm">
+          <button type="button" id="micBtn" class="icon-btn" title="Speak with NOELL">🎙️</button>
+          <input type="text" id="userInput" placeholder="Talk to NOELL, Paresh..." autocomplete="off" />
+          <button type="submit" class="btn-primary">Send</button>
+        </form>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
